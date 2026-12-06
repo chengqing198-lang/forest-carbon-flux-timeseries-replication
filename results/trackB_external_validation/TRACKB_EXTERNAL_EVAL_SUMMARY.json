@@ -1,0 +1,201 @@
+{
+  "status": "COMPLETE",
+  "device": "cuda",
+  "has_xgb_in_inference": true,
+  "fluxnet_multiyear_towers": 120,
+  "fluxnet_rolling_3yr_windows": 802,
+  "scientific_guardrail": "Tower -NEE measures total ecosystem carbon exchange (soil + root + heterotrophic respiration + wood), NOT live aboveground dry biomass change (dAGB). Used strictly for independent spatial coherence, interannual anomaly cross-check, and continental regime verification.",
+  "continental_regime": [
+    {
+      "region": "Asia",
+      "n_towers": 14,
+      "mean_obs_negNEE_MgC": 3.3471840835142856,
+      "median_obs_negNEE_MgC": 3.8935334384438405,
+      "mean_P4_Net_MgAGB": 2.03042786343313,
+      "mean_P4_P_MgAGB": 4.570231375301486,
+      "mean_P4_M_MgAGB": 2.539803511868356,
+      "mean_P4_Turn_MgAGB": 7.110034887169841
+    },
+    {
+      "region": "Europe",
+      "n_towers": 49,
+      "mean_obs_negNEE_MgC": 3.487858486838862,
+      "median_obs_negNEE_MgC": 2.923011167150637,
+      "mean_P4_Net_MgAGB": 3.6171743016931246,
+      "mean_P4_P_MgAGB": 6.6505876108431305,
+      "mean_P4_M_MgAGB": 3.0334133091500064,
+      "mean_P4_Turn_MgAGB": 9.684000919993137
+    },
+    {
+      "region": "NorthAmerica",
+      "n_towers": 46,
+      "mean_obs_negNEE_MgC": 1.4331591122431073,
+      "median_obs_negNEE_MgC": 1.002747623013867,
+      "mean_P4_Net_MgAGB": 1.9028971519062066,
+      "mean_P4_P_MgAGB": 4.816163525593758,
+      "mean_P4_M_MgAGB": 2.9132663736875517,
+      "mean_P4_Turn_MgAGB": 7.729429899281309
+    },
+    {
+      "region": "Oceania_SH",
+      "n_towers": 8,
+      "mean_obs_negNEE_MgC": 5.197499013230112,
+      "median_obs_negNEE_MgC": 3.793450434596651,
+      "mean_P4_Net_MgAGB": 1.2307728800219737,
+      "mean_P4_P_MgAGB": 4.451883859859846,
+      "mean_P4_M_MgAGB": 3.221110979837872,
+      "mean_P4_Turn_MgAGB": 7.672994839697719
+    },
+    {
+      "region": "SouthAmerica_Trop",
+      "n_towers": 3,
+      "mean_obs_negNEE_MgC": 0.4296900305835365,
+      "median_obs_negNEE_MgC": 0.7994055808080808,
+      "mean_P4_Net_MgAGB": 1.9913059830578874,
+      "mean_P4_P_MgAGB": 6.6756424139434785,
+      "mean_P4_M_MgAGB": 4.68433643088559,
+      "mean_P4_Turn_MgAGB": 11.359978844829067
+    }
+  ],
+  "hubau2020_pantropical": [
+    {
+      "era": "All_Years",
+      "region": "africa",
+      "n_intervals": 502,
+      "n_plots": 242,
+      "median_dY": 4.29025,
+      "mean_P": 5.6021487400776895,
+      "mean_M": 4.104871148693228,
+      "mean_Net": 1.4972775913207172,
+      "mean_Turnover": 9.707019888770915,
+      "frac_near_zero_net": 0.1553784860557769,
+      "near_zero_mean_turnover": 10.221555590166666,
+      "net_to_turnover_ratio": 0.15424688611720766
+    },
+    {
+      "era": "All_Years",
+      "region": "amazon",
+      "n_intervals": 1064,
+      "n_plots": 272,
+      "median_dY": 2.0,
+      "mean_P": 5.451779241224719,
+      "mean_M": 4.456642154645557,
+      "mean_Net": 0.9811176692500001,
+      "mean_Turnover": 9.908421395870276,
+      "frac_near_zero_net": 0.23026315789473684,
+      "near_zero_mean_turnover": 9.945494638964442,
+      "net_to_turnover_ratio": 0.09901856512268639
+    },
+    {
+      "era": "Post_2000",
+      "region": "africa",
+      "n_intervals": 339,
+      "n_plots": 188,
+      "median_dY": 2.852,
+      "mean_P": 5.714738278159293,
+      "mean_M": 3.94327768779941,
+      "mean_Net": 1.7714605902477876,
+      "mean_Turnover": 9.658015965958702,
+      "frac_near_zero_net": 0.11799410029498525,
+      "near_zero_mean_turnover": 9.991003185,
+      "net_to_turnover_ratio": 0.18341868521356744
+    },
+    {
+      "era": "Post_2000",
+      "region": "amazon",
+      "n_intervals": 675,
+      "n_plots": 243,
+      "median_dY": 1.999,
+      "mean_P": 5.421799500372909,
+      "mean_M": 4.654751902822742,
+      "mean_Net": 0.7600084396918518,
+      "mean_Turnover": 10.076551403195651,
+      "frac_near_zero_net": 0.21777777777777776,
+      "near_zero_mean_turnover": 9.700702989457364,
+      "net_to_turnover_ratio": 0.0754234667478424
+    }
+  ],
+  "global_cross_site_P4": [
+    {
+      "scope": "All_Global_Forests",
+      "arm": "P4_Fusion_Equal",
+      "component": "Net",
+      "n": 120,
+      "pearson_r": -0.030728331090187303,
+      "pearson_p": 0.7390079219733543,
+      "spearman_rho": 0.034509340926453226,
+      "spearman_p": 0.7082662689074377
+    },
+    {
+      "scope": "All_Global_Forests",
+      "arm": "P4_Fusion_Equal",
+      "component": "P",
+      "n": 120,
+      "pearson_r": -0.09537821125029815,
+      "pearson_p": 0.30008809487365806,
+      "spearman_rho": -0.055476074727411624,
+      "spearman_p": 0.5472987396142057
+    },
+    {
+      "scope": "All_Global_Forests",
+      "arm": "P4_Fusion_Equal",
+      "component": "M",
+      "n": 120,
+      "pearson_r": -0.11874371240194692,
+      "pearson_p": 0.196449803321435,
+      "spearman_rho": -0.14856587263004373,
+      "spearman_p": 0.10535618090050639
+    },
+    {
+      "scope": "All_Global_Forests",
+      "arm": "P4_Fusion_Equal",
+      "component": "Turn",
+      "n": 120,
+      "pearson_r": -0.11987730336726202,
+      "pearson_p": 0.19218129588235133,
+      "spearman_rho": -0.09695117716508089,
+      "spearman_p": 0.2921510818296981
+    }
+  ],
+  "within_site_anomaly_P4": [
+    {
+      "arm": "P4_Fusion_Equal",
+      "component": "Net",
+      "n_sites": 83,
+      "n_sites_ge5win": 77,
+      "median_site_spearman": -0.021428571428571425,
+      "frac_sites_positive": 0.45454545454545453,
+      "n": 802,
+      "pearson_r": 0.004289643143911726,
+      "pearson_p": 0.903459693930822,
+      "spearman_rho": -0.04096161850959097,
+      "spearman_p": 0.24658099818328397
+    },
+    {
+      "arm": "P4_Fusion_Equal",
+      "component": "P",
+      "n_sites": 83,
+      "n_sites_ge5win": 77,
+      "median_site_spearman": 0.04761904761904763,
+      "frac_sites_positive": 0.5194805194805194,
+      "n": 802,
+      "pearson_r": 0.09301266252870052,
+      "pearson_p": 0.008396665046558054,
+      "spearman_rho": 0.11356461296141879,
+      "spearman_p": 0.0012751432686657405
+    },
+    {
+      "arm": "P4_Fusion_Equal",
+      "component": "M",
+      "n_sites": 83,
+      "n_sites_ge5win": 77,
+      "median_site_spearman": 0.06993006993006995,
+      "frac_sites_positive": 0.5454545454545454,
+      "n": 802,
+      "pearson_r": 0.08944882981941711,
+      "pearson_p": 0.01126766812151004,
+      "spearman_rho": 0.09636140943204975,
+      "spearman_p": 0.006313896501966098
+    }
+  ]
+}
