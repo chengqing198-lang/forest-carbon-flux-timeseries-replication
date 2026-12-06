@@ -1,0 +1,61 @@
+{
+  "n_raw_intervals": 474221,
+  "n_panel_units": 17264,
+  "n_unique_05deg_cells": 2848,
+  "b1_spatial_net_mae": 2.572,
+  "b1_spatial_net_r2": -0.1999,
+  "p4_spatial_net_mae": 1.5517,
+  "p4_spatial_net_r2": 0.514,
+  "frac_cells_p4_beats_b1": 0.7848,
+  "median_err_reduction_b1_minus_p4": 0.6155,
+  "variogram_fits": {
+    "B1_StockDiff__Net_yr": {
+      "nugget": 3.687450641770665,
+      "psill": 5.540913267697144,
+      "sill": 9.22836390946781,
+      "range_km": 650.7533865731731,
+      "nugget_sill": 0.39957794013601233,
+      "emp_var": 13.272085669986302
+    },
+    "B2_DirectNet__Net_yr": {
+      "nugget": 2.656561882993812,
+      "psill": 3.0539965750526323,
+      "sill": 5.710558458046444,
+      "range_km": 579.0132315472606,
+      "nugget_sill": 0.4652017666066603,
+      "emp_var": 8.286070078990308
+    },
+    "P4_Coupled_Ensemble__Net_yr": {
+      "nugget": 2.3238671011261753,
+      "psill": 2.7164637440059987,
+      "sill": 5.040330845132174,
+      "range_km": 579.0618037236428,
+      "nugget_sill": 0.4610544768842919,
+      "emp_var": 7.489282485454961
+    },
+    "P4_Coupled_Ensemble__P_yr": {
+      "nugget": 1.5373524785115933,
+      "psill": 2.2550992610879934,
+      "sill": 3.7924517395995867,
+      "range_km": 295.3218681198222,
+      "nugget_sill": 0.4053716656322987,
+      "emp_var": 4.435257799115078
+    },
+    "P4_Coupled_Ensemble__M_yr": {
+      "nugget": 1.1893498319360303,
+      "psill": 2.398018468342037,
+      "sill": 3.5873683002780674,
+      "range_km": 646.4620262093895,
+      "nugget_sill": 0.3315382565664753,
+      "emp_var": 6.306140313087719
+    },
+    "P4_Coupled_Ensemble__Turnover_yr": {
+      "nugget": 4.418388850229588,
+      "psill": 5.2456665404508165,
+      "sill": 9.664055390680405,
+      "range_km": 468.0546688742597,
+      "nugget_sill": 0.4571982125113325,
+      "emp_var": 13.993513738950638
+    }
+  }
+}

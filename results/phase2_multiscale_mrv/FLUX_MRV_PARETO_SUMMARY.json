@@ -1,0 +1,14 @@
+{
+  "reference_cycle_yr": 5,
+  "reference_area_ha": 10000,
+  "gamma_tco2e_per_mg_agb": 1.7233333333333332,
+  "mean_turnover_5_10yr": 8.502868923915244,
+  "mean_active_sink_net_5_10yr": 3.534596395313899,
+  "neon_als_error_ratio": 0.86447951944565,
+  "stockdiff_art_retained_pct": 60.413614620289415,
+  "stockdiff_verra_retained_pct": 0.0,
+  "coupled_art_retained_pct": 81.03795041993781,
+  "coupled_verra_retained_pct": 50.51930938261009,
+  "coupled_plots_verra_retained_pct": 60.03621988139248,
+  "repeat_als_verra_retained_pct": 66.80733537337804
+}
