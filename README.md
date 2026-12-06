@@ -19,7 +19,7 @@ Companion static biomass study:
 ![Figure 7 — Flux MRV cost–certainty Pareto frontier and creditable removals](figures/Fig7.png)
 
 ## Repository Layout
-- `figures/` — Locked `159.20 mm` pure-vector PDFs (`0` embedded rasters) and 600-DPI RGB PNGs for `Fig. 1–7` and `Extended Data Fig. 1–2`, plus `LOCKED_FIGURES_AUDIT.json`.
+- `figures/` — Locked `159.20 mm` pure-vector PDFs (`0` embedded rasters) and 600-DPI RGB PNGs for `Fig. 1–7` and `Extended Data Fig. 1–3`, plus `LOCKED_FIGURES_AUDIT.json`.
 - `results/` — Frozen audited CSV and JSON tables across Stage 0, Phase 1/1b/1c, Phase 2 multiscale geostatistics & MRV Pareto, and Track B external validation.
 - `scripts/pipeline/` — End-to-end GEE extraction, coupled GPU training (`XGBoost`, `Fourier ResNet`, `24-yr Causal TCN`), external FLUXNET/Hubau audits, multiscale covariance scaling, and MRV Pareto evaluation scripts.
 - `scripts/figures/` — Pure-vector Matplotlib figure generation and PyMuPDF vector-hygiene audit scripts.

@@ -71,10 +71,10 @@ def main() -> None:
                 w_mm = doc[0].rect.width * 25.4 / 72.0
                 assert abs(w_mm - 159.2) < 0.25, f"{pdf_file.name} width={w_mm:.2f} mm"
                 pdf_count += 1
-        assert pdf_count == 9, f"Expected 9 pure-vector figure PDFs, found {pdf_count}"
+        assert pdf_count == 10, f"Expected 10 pure-vector figure PDFs, found {pdf_count}"
     except ImportError:
         pdf_count = len(list((ROOT / "figures").glob("*.pdf")))
-        assert pdf_count == 9
+        assert pdf_count == 10
 
     print(
         f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.552, AUROC 0.913), "
