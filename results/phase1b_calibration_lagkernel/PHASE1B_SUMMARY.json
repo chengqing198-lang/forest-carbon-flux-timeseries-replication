@@ -1,0 +1,236 @@
+{
+  "status": "COMPLETE",
+  "stage": "Phase 1b: Optimal lam=0.25 + Few-Shot LOCO Calibration + 24-yr TCN Physical Lag Kernels + 474k Scale Ladder + Deployable Export",
+  "smoke": false,
+  "runtime": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA L4",
+    "cc_major": 8,
+    "cc_minor": 9,
+    "amp_enabled": true,
+    "amp_dtype_name": "bfloat16",
+    "xgb_device": "cuda"
+  },
+  "xgb_strategy": "multi_output_tree",
+  "elapsed_sec": 585.3,
+  "gates": [
+    {
+      "protocol": "spatial_2deg",
+      "arm": "P1_Coupled_XGB_lam025",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.9496731386307873,
+        "lower95": -1.1195216240007975,
+        "upper95": -0.8119716267003484,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.43372498400234916,
+        "lower95": -0.5048326676021996,
+        "upper95": -0.362890364446204,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.03797812384706489,
+        "lower95": -0.06206877467398071,
+        "upper95": -0.014690770560449281,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "spatial_2deg",
+      "arm": "P4_Fusion_Lam025_Equal",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -1.0047845493780523,
+        "lower95": -1.1825734181055712,
+        "upper95": -0.8593941045001018,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.46851239847675785,
+        "lower95": -0.5386819051846811,
+        "upper95": -0.3961238396899378,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.08895720477226043,
+        "lower95": -0.11975630122502007,
+        "upper95": -0.06350562851413331,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "forward_2017",
+      "arm": "P1_Coupled_XGB_lam025",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.7430982359181231,
+        "lower95": -0.9293587377608065,
+        "upper95": -0.5693021959639165,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.209166796726167,
+        "lower95": -0.28334696589362335,
+        "upper95": -0.1220712973155902,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.1450962545355312,
+        "lower95": -0.2271472420066863,
+        "upper95": -0.06608515652913635,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "forward_2017",
+      "arm": "P4_Fusion_Lam025_Equal",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.8748114566304539,
+        "lower95": -1.065659028845969,
+        "upper95": -0.6913711756076444,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.22126523489418481,
+        "lower95": -0.2988058190400534,
+        "upper95": -0.12726538215338734,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.21122920373373621,
+        "lower95": -0.3075801557547191,
+        "upper95": -0.12734340927029042,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "double_holdout",
+      "arm": "P1_Coupled_XGB_lam025",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.7276957960458672,
+        "lower95": -0.9268465041248292,
+        "upper95": -0.5366337385141229,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.2090707480812246,
+        "lower95": -0.28854055234451326,
+        "upper95": -0.1309341333346644,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.14968953060302326,
+        "lower95": -0.3065371426933403,
+        "upper95": -0.037949277787474665,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "double_holdout",
+      "arm": "P4_Fusion_Lam025_Equal",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.7795979077039485,
+        "lower95": -0.9759864026189374,
+        "upper95": -0.5910557874701908,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": -0.22953589940538088,
+        "lower95": -0.31372286716972686,
+        "upper95": -0.13810652247088986,
+        "pass_rule": true
+      },
+      "Net_yr": {
+        "reference": "B2_Stage0",
+        "delta_mae": -0.13927705152217618,
+        "lower95": -0.2972714644534945,
+        "upper95": -0.013242922818586144,
+        "pass_rule": true
+      },
+      "pass_all": true
+    },
+    {
+      "protocol": "LOCO",
+      "arm": "P1_Coupled_XGB_lam025",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.5186592717493075,
+        "lower95": -0.6934293885731655,
+        "upper95": -0.34885196905337296,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": 0.0001341956195171079,
+        "lower95": -0.0946968534932251,
+        "upper95": 0.09053331064106893,
+        "pass_rule": false
+      },
+      "Net_yr": {
+        "reference": "B0",
+        "delta_mae": -0.5213361730592481,
+        "lower95": -0.6584904887126493,
+        "upper95": -0.3864095988962611,
+        "pass_rule": true
+      },
+      "pass_all": false
+    },
+    {
+      "protocol": "LOCO",
+      "arm": "P4_Fusion_Lam025_Equal",
+      "P_yr": {
+        "reference": "B0",
+        "delta_mae": -0.2229346680996942,
+        "lower95": -0.40399413967589454,
+        "upper95": -0.0543276327241108,
+        "pass_rule": true
+      },
+      "M_yr": {
+        "reference": "B0",
+        "delta_mae": 0.08705213309711102,
+        "lower95": -0.015079073761478993,
+        "upper95": 0.1859586348669633,
+        "pass_rule": false
+      },
+      "Net_yr": {
+        "reference": "B0",
+        "delta_mae": -0.45820557535570927,
+        "lower95": -0.6196258932644106,
+        "upper95": -0.30459974117481914,
+        "pass_rule": true
+      },
+      "pass_all": false
+    }
+  ],
+  "deploy_folds": 5,
+  "counts": {
+    "metrics": 116,
+    "bootstrap": 216,
+    "zero_net": 75,
+    "calibration": 314,
+    "attention": 64,
+    "shock_lags": 160,
+    "scale_ladder": 16
+  }
+}
