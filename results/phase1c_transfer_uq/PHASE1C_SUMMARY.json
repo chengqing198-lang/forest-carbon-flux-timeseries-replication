@@ -1,0 +1,313 @@
+{
+  "status": "COMPLETE",
+  "stage": "Phase 1c: Cross-Continent Few-Shot Representation Adaptation + Conformal UQ + Driver Attribution",
+  "smoke": false,
+  "runtime": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "cc_major": 7,
+    "cc_minor": 5,
+    "amp_enabled": false,
+    "amp_dtype_name": "float32",
+    "xgb_device": "cuda"
+  },
+  "xgb_strategy": "multi_output_tree",
+  "elapsed_sec": 1223.8,
+  "counts": {
+    "exp1_adaptation": 160,
+    "exp2_conformal_uq": 36,
+    "exp3_drivers": 36
+  },
+  "exp2_90pct_summary": [
+    {
+      "protocol": "spatial_2deg",
+      "target": "P_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 17264,
+      "empirical_coverage": 0.8992122335495829,
+      "coverage_normal_90pct": 0.9118877518182403,
+      "coverage_extreme_M_top10pct": 0.7851766068326578,
+      "mean_half_width": 2.7178144288356796,
+      "median_half_width": 2.2349219281762083,
+      "width_extreme_vs_normal_ratio": 1.5174496131282145,
+      "spearman_spread_vs_abs_err": 0.2979913885290188
+    },
+    {
+      "protocol": "spatial_2deg",
+      "target": "M_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 17264,
+      "empirical_coverage": 0.8967794253938832,
+      "coverage_normal_90pct": 0.9384694599987128,
+      "coverage_extreme_M_top10pct": 0.521713954834974,
+      "mean_half_width": 2.972959263468846,
+      "median_half_width": 2.4371298741956156,
+      "width_extreme_vs_normal_ratio": 1.667235364833531,
+      "spearman_spread_vs_abs_err": 0.23447169338199245
+    },
+    {
+      "protocol": "spatial_2deg",
+      "target": "Net_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 17264,
+      "empirical_coverage": 0.8995018535681186,
+      "coverage_normal_90pct": 0.9228937375297677,
+      "coverage_extreme_M_top10pct": 0.6890561667631732,
+      "mean_half_width": 3.6802183575806646,
+      "median_half_width": 2.954319348466076,
+      "width_extreme_vs_normal_ratio": 1.4394144366836366,
+      "spearman_spread_vs_abs_err": 0.2362095344468033
+    },
+    {
+      "protocol": "forward_2017",
+      "target": "P_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.8989431968295905,
+      "coverage_normal_90pct": 0.911559633027523,
+      "coverage_extreme_M_top10pct": 0.7854785478547854,
+      "mean_half_width": 3.498922094536099,
+      "median_half_width": 2.5467462756625783,
+      "width_extreme_vs_normal_ratio": 1.4306976647950032,
+      "spearman_spread_vs_abs_err": 0.4430236789715485
+    },
+    {
+      "protocol": "forward_2017",
+      "target": "M_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.9005944517833554,
+      "coverage_normal_90pct": 0.9445871559633028,
+      "coverage_extreme_M_top10pct": 0.504950495049505,
+      "mean_half_width": 3.0285467170118126,
+      "median_half_width": 2.6439665703009263,
+      "width_extreme_vs_normal_ratio": 1.3424122313273394,
+      "spearman_spread_vs_abs_err": 0.30142942762508856
+    },
+    {
+      "protocol": "forward_2017",
+      "target": "Net_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.9009247027741083,
+      "coverage_normal_90pct": 0.9234862385321101,
+      "coverage_extreme_M_top10pct": 0.698019801980198,
+      "mean_half_width": 4.860469157564173,
+      "median_half_width": 3.425298525185684,
+      "width_extreme_vs_normal_ratio": 1.5203157307774193,
+      "spearman_spread_vs_abs_err": 0.3639528850505002
+    },
+    {
+      "protocol": "double_holdout",
+      "target": "P_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.8987780713342141,
+      "coverage_normal_90pct": 0.9100917431192661,
+      "coverage_extreme_M_top10pct": 0.7970297029702971,
+      "mean_half_width": 3.890575473617872,
+      "median_half_width": 2.863139828415835,
+      "width_extreme_vs_normal_ratio": 1.3805859510344138,
+      "spearman_spread_vs_abs_err": 0.46522296279628955
+    },
+    {
+      "protocol": "double_holdout",
+      "target": "M_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.9010898282694848,
+      "coverage_normal_90pct": 0.9502752293577982,
+      "coverage_extreme_M_top10pct": 0.45874587458745875,
+      "mean_half_width": 3.1386518463276607,
+      "median_half_width": 2.7511871781301154,
+      "width_extreme_vs_normal_ratio": 1.2351207530136543,
+      "spearman_spread_vs_abs_err": 0.3043262710273928
+    },
+    {
+      "protocol": "double_holdout",
+      "target": "Net_yr",
+      "nominal_coverage": "90%",
+      "uq_mode": "spread_adaptive_conformal",
+      "n": 6056,
+      "empirical_coverage": 0.898447820343461,
+      "coverage_normal_90pct": 0.9251376146788991,
+      "coverage_extreme_M_top10pct": 0.6584158415841584,
+      "mean_half_width": 5.2445094599815585,
+      "median_half_width": 3.7755385936793076,
+      "width_extreme_vs_normal_ratio": 1.4113619334546141,
+      "spearman_spread_vs_abs_err": 0.3617015985644598
+    }
+  ],
+  "exp3_seqnet_summary": [
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "1_Disturbance_Loss_Fire",
+      "n_tab_features": 14,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.05995568512491589,
+      "relative_share": 0.04215339164328936
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "2_Moisture_Drought_VPD",
+      "n_tab_features": 24,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.2639595271037509,
+      "relative_share": 0.18558355726899842
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "3_Canopy_Productivity_Phenology",
+      "n_tab_features": 29,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.3566741647073739,
+      "relative_share": 0.25076897582986496
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "4_Thermal_Energy_Regime",
+      "n_tab_features": 11,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.5247960963726856,
+      "relative_share": 0.36897143844118946
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "5_Topography_Cover_Window",
+      "n_tab_features": 5,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.07619423670292025,
+      "relative_share": 0.05357032438221505
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "P_yr",
+      "driver_group": "6_Pre_t1_Legacy_Memory",
+      "n_tab_features": 9,
+      "base_mae": 1.258810462012895,
+      "delta_mae": 0.1407420246717932,
+      "relative_share": 0.09895231243373961
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "1_Disturbance_Loss_Fire",
+      "n_tab_features": 14,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.02313420640850339,
+      "relative_share": 0.03742273773016548
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "2_Moisture_Drought_VPD",
+      "n_tab_features": 24,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.06544797874740049,
+      "relative_share": 0.10587104223005248
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "3_Canopy_Productivity_Phenology",
+      "n_tab_features": 29,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.14031650577936428,
+      "relative_share": 0.22698110764086074
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "4_Thermal_Energy_Regime",
+      "n_tab_features": 11,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.2772372536592138,
+      "relative_share": 0.4484691132048779
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "5_Topography_Cover_Window",
+      "n_tab_features": 5,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.02659466586547521,
+      "relative_share": 0.043020503410881775
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "M_yr",
+      "driver_group": "6_Pre_t1_Legacy_Memory",
+      "n_tab_features": 9,
+      "base_mae": 1.2952932474233387,
+      "delta_mae": 0.08545522552226958,
+      "relative_share": 0.13823549578154398
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "1_Disturbance_Loss_Fire",
+      "n_tab_features": 14,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.028662135070264272,
+      "relative_share": 0.03360556289295093
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "2_Moisture_Drought_VPD",
+      "n_tab_features": 24,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.18659379331574288,
+      "relative_share": 0.21877607656702275
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "3_Canopy_Productivity_Phenology",
+      "n_tab_features": 29,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.20700287013432495,
+      "relative_share": 0.2427051562720959
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "4_Thermal_Energy_Regime",
+      "n_tab_features": 11,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.29494928112090846,
+      "relative_share": 0.3458198976677966
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "5_Topography_Cover_Window",
+      "n_tab_features": 5,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.040605640197480586,
+      "relative_share": 0.04760899326305451
+    },
+    {
+      "model": "P3_SeqNet",
+      "target": "Net_yr",
+      "driver_group": "6_Pre_t1_Legacy_Memory",
+      "n_tab_features": 9,
+      "base_mae": 1.554168769200263,
+      "delta_mae": 0.09508480656099016,
+      "relative_share": 0.1114843133359069
+    }
+  ]
+}
