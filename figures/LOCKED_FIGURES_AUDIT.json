@@ -1,0 +1,294 @@
+{
+  "n_total": 9,
+  "n_pass": 9,
+  "results": [
+    {
+      "file": "ED_Fig1.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 108.0,
+      "pdf_images": 0,
+      "n_tokens": 48,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 2.54,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 1.73,
+      "closest_pair": [
+        "NEON",
+        "0.04 ha",
+        1.73
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 2551
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "ED_Fig2.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 202.0,
+      "pdf_images": 0,
+      "n_tokens": 40,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 3.18,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 2.38,
+      "closest_pair": [
+        "R\u00b2 = 0.72",
+        "MAE = 2.62",
+        2.38
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 4771
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig1.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 194.0,
+      "pdf_images": 0,
+      "n_tokens": 26,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 3.18,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 2.12,
+      "closest_pair": [
+        "Coupled wins 78.5%",
+        "Median gain +0.62",
+        2.12
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 4582
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig2.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 156.0,
+      "pdf_images": 0,
+      "n_tokens": 66,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 2.85,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 1.86,
+      "closest_pair": [
+        "Spatial",
+        "2\u00b0",
+        1.86
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 3685
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig3.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 162.0,
+      "pdf_images": 0,
+      "n_tokens": 72,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 3.91,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 2.27,
+      "closest_pair": [
+        "Mortality (M)",
+        "Stock diff. net",
+        2.27
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 3826
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig4.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 152.0,
+      "pdf_images": 0,
+      "n_tokens": 60,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 3.45,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 1.79,
+      "closest_pair": [
+        "Pre-t1 5-yr",
+        "(66\u201387%)",
+        1.79
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 3590
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig5.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 152.0,
+      "pdf_images": 0,
+      "n_tokens": 64,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 5.63,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 1.88,
+      "closest_pair": [
+        "92.7% of ceiling",
+        "at k = 50",
+        1.88
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 3590
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig6.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 152.0,
+      "pdf_images": 0,
+      "n_tokens": 67,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 3.02,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 1.65,
+      "closest_pair": [
+        "EU/NA:",
+        "2.4\u00d7 vs 1.9\u00d7",
+        1.65
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 3590
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "Fig7.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 193.0,
+      "pdf_images": 0,
+      "n_tokens": 83,
+      "min_font_pt": 8.5,
+      "min_edge_mm": 2.1,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 2.23,
+      "closest_pair": [
+        "25",
+        "Creditable 5-yr removals retained (%)",
+        2.23
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3760,
+        "height_px": 4559
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    }
+  ]
+}
