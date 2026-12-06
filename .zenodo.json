@@ -1,0 +1,38 @@
+{
+  "title": "Mass-conserving temporal modeling exposes hidden forest carbon turnover and delayed mortality: replication package",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-06",
+  "creators": [
+    {
+      "name": "Wang, Chenchen",
+      "orcid": "0009-0005-4884-3861",
+      "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences, Xishuangbanna 666303, China; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation, Menglun 666303, China; University of Chinese Academy of Sciences, Beijing 100049, China"
+    }
+  ],
+  "description": "Reproducible coordinate-free, mass-conserving temporal modeling scripts (coupled multi-output gradient-boosted trees, Fourier ResNet, and 24-year causal TCN), six-tier spatial aggregation and Haversine residual semivariogram pipelines, external eddy-covariance and pantropical audit tables, flux MRV cost-certainty Pareto frontier analyses (ART TREES v2.0 and Verra VM0047 v1.1), and 159.20 mm pure-vector figures for Mass-conserving temporal modeling exposes hidden forest carbon turnover and delayed mortality.",
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "forest carbon flux",
+    "aboveground biomass",
+    "gross turnover",
+    "tree mortality",
+    "mass conservation",
+    "temporal deep learning",
+    "remote sensing",
+    "spatial error covariance",
+    "MRV Pareto frontier",
+    "ART TREES",
+    "Verra VM0047",
+    "FLUXNET"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24891502",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ]
+}
