@@ -80,7 +80,12 @@ STYLES = {
 
 def setup_rc():
     mpl.rcParams.update({
-        "font.family": "DejaVu Sans",
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
+        "mathtext.fontset": "custom",
+        "mathtext.rm": "Times New Roman",
+        "mathtext.it": "Times New Roman:italic",
+        "mathtext.bf": "Times New Roman:bold",
         "font.size": 9.0,
         "axes.labelsize": 10.5,
         "axes.titlesize": 10.5,

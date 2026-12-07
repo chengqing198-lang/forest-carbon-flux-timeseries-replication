@@ -39,12 +39,12 @@ def setup_rc():
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
         "mathtext.fontset": "custom",
-        "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic",
-        "mathtext.bf": "Arial:bold",
+        "mathtext.rm": "Times New Roman",
+        "mathtext.it": "Times New Roman:italic",
+        "mathtext.bf": "Times New Roman:bold",
         "axes.edgecolor": "#222222",
         "axes.linewidth": 0.75,
         "axes.labelsize": 10.2,
@@ -488,7 +488,7 @@ def build_elevated_fig4():
     ax_b.plot(lags_b, w_tot, color=C_TEAL, marker="o", markersize=4.6, markeredgecolor="#FFFFFF",
               markeredgewidth=0.6, linewidth=1.9, zorder=4)
     ax_b.text(7.0, 0.144, "Pre-$t_1$ 5-yr\n(66–87%)", fontsize=8.5, ha="center", va="top",
-              color=C_TEAL, fontweight="bold", linespacing=1.28)
+              color=C_TEAL, fontweight="bold", linespacing=1.44)
     ax_b.set_xlim(-0.5, 11.6)
     ax_b.set_xticks([0, 3, 6, 9, 11])
     ax_b.set_ylim(0.0, 0.152)
@@ -559,7 +559,7 @@ def build_elevated_fig6(ci):
     ax_a.errorbar(xa + w / 2, agb_m, yerr=agb_se, fmt="none", ecolor="#222222", elinewidth=0.9, capsize=2.0, zorder=4)
 
     ax_a.text(0.50, 4.45, "EU/NA:\n2.4× vs 1.9×", fontsize=8.5, ha="center", va="bottom",
-              color=C_TEAL, fontweight="bold", linespacing=1.28)
+              color=C_TEAL, fontweight="bold", linespacing=1.44)
     ax_a.set_xticks(xa)
     ax_a.set_xticklabels([lbl for _, lbl in reg_keys], linespacing=1.28)
     ax_a.set_ylim(0.0, 8.6)
@@ -732,7 +732,7 @@ def build_elevated_ed1(ci):
     ax_a.text(x_ne, neon_als + 0.055, "1-m ALS\n(+0.23)", fontsize=8.5, ha="center", va="bottom",
               color=C_TEAL, fontweight="bold", linespacing=1.38)
     ax_a.text(0.72, 0.85, "Observability\nfloors", fontsize=8.5, ha="center", va="top",
-              color=C_TERRA, fontweight="bold", linespacing=1.28)
+              color=C_TERRA, fontweight="bold", linespacing=1.44)
 
     # Translucent CI envelopes for baseline ladder anchored to empirical block-bootstrap SEs
     p_se = np.array([ci["fig3_ladder"][sc]["P_yr"]["se"] for sc in ["Plot (~0.1 ha)", "0.1° (~100 km²)", "0.5° (~2,500 km²)", "1.0° (~10,000 km²)"]])

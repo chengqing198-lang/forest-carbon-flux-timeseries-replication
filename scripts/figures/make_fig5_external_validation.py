@@ -27,12 +27,12 @@ def setup_rc():
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "DejaVu Sans", "Helvetica"],
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
         "mathtext.fontset": "custom",
-        "mathtext.rm": "Arial",
-        "mathtext.it": "Arial:italic",
-        "mathtext.bf": "Arial:bold",
+        "mathtext.rm": "Times New Roman",
+        "mathtext.it": "Times New Roman:italic",
+        "mathtext.bf": "Times New Roman:bold",
         "axes.edgecolor": "#222222",
         "axes.linewidth": 0.75,
         "axes.labelsize": 10.5,
@@ -360,7 +360,7 @@ def build_fig4(d, variant):
         if cont == "EA":
             ax.set_ylabel("Held-out Net flux R$^2$")
             ax.text(1.5, 0.48, "92.7% of ceiling\nat k = 50", fontsize=8.5, ha="left", va="center",
-                    color=c_ft, fontweight="bold" if variant == "B" else "normal", linespacing=1.3)
+                    color=c_ft, fontweight="bold" if variant == "B" else "normal", linespacing=1.44)
         else:
             # Put shared legend cleanly in huge pure-white lower-right space of Panel b!
             ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1.0, 0.01),
