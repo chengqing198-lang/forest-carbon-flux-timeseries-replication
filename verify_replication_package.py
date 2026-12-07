@@ -1,4 +1,4 @@
-"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.1.1)."""
+"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.2.0)."""
 import csv
 import hashlib
 import json
@@ -87,7 +87,7 @@ def main() -> None:
         for pdf_file in sorted((ROOT / "figures").glob("*.pdf")):
             with pymupdf.open(pdf_file) as doc:
                 assert len(doc) == 1, f"{pdf_file.name} must be single-page"
-                expected_imgs = 7 if pdf_file.name == "ED_Fig3.pdf" else 0
+                expected_imgs = 7 if pdf_file.name == "Fig1.pdf" else 0
                 assert len(doc[0].get_images()) == expected_imgs, (
                     f"{pdf_file.name} expected {expected_imgs} images, found {len(doc[0].get_images())}"
                 )
@@ -103,7 +103,7 @@ def main() -> None:
         f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.549/1.900/2.084, AUROC 0.913), "
         f"semivariogram ranges (646 vs 295 km; 270x gap), Flux MRV Pareto (85.0% certainty; 81.0% ART / 50.5% Verra), "
         f"external audits (120 multi-year towers; 514 Hubau plots), v1.2 sensitivity audits (972 omit-2022, 134 NEON ALS pairs), "
-        f"and {pdf_count} 159.20 mm publication figure PDFs (9 pure-vector + ED_Fig3 with 7 real spatial thumbnails)."
+        f"and {pdf_count} 159.20 mm publication figure PDFs (9 pure-vector + Fig1 with 7 real spatial thumbnails)."
     )
     print("ALL_REPLICATION_CHECKS_PASS")
 
