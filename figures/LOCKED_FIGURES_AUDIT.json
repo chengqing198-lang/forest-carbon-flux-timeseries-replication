@@ -1,6 +1,6 @@
 {
-  "n_total": 9,
-  "n_pass": 9,
+  "n_total": 10,
+  "n_pass": 10,
   "results": [
     {
       "file": "ED_Fig1.pdf",
@@ -10,13 +10,13 @@
       "pdf_images": 0,
       "n_tokens": 48,
       "min_font_pt": 8.5,
-      "min_edge_mm": 2.54,
+      "min_edge_mm": 3.18,
       "overlap_pairs": 0,
-      "min_clearance_pt": 1.73,
+      "min_clearance_pt": 1.7,
       "closest_pair": [
-        "NEON",
-        "0.04 ha",
-        1.73
+        "La Selva",
+        "1-yr",
+        1.7
       ],
       "overlaps_detail": [],
       "png": {
@@ -44,17 +44,49 @@
       "min_font_pt": 8.5,
       "min_edge_mm": 3.18,
       "overlap_pairs": 0,
-      "min_clearance_pt": 2.38,
+      "min_clearance_pt": 1.96,
       "closest_pair": [
-        "R\u00b2 = 0.72",
-        "MAE = 2.62",
-        2.38
+        "R\u00b2 = 0.15",
+        "MAE = 1.28",
+        1.96
       ],
       "overlaps_detail": [],
       "png": {
         "mode": "RGB",
         "width_px": 3760,
         "height_px": 4771
+      },
+      "checks": {
+        "width_ok": true,
+        "vector_ok": true,
+        "font_ok": true,
+        "edge_ok": true,
+        "overlap_ok": true,
+        "clearance_ok": true,
+        "png_ok": true
+      }
+    },
+    {
+      "file": "ED_Fig3.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 138.99,
+      "pdf_images": 7,
+      "n_tokens": 70,
+      "min_font_pt": 7.5,
+      "min_edge_mm": 1.76,
+      "overlap_pairs": 0,
+      "min_clearance_pt": 2.45,
+      "closest_pair": [
+        "Coupled",
+        "Temporal",
+        2.45
+      ],
+      "overlaps_detail": [],
+      "png": {
+        "mode": "RGB",
+        "width_px": 3761,
+        "height_px": 3284
       },
       "checks": {
         "width_ok": true,
@@ -76,11 +108,11 @@
       "min_font_pt": 8.5,
       "min_edge_mm": 3.18,
       "overlap_pairs": 0,
-      "min_clearance_pt": 2.12,
+      "min_clearance_pt": 1.87,
       "closest_pair": [
         "Coupled wins 78.5%",
         "Median gain +0.62",
-        2.12
+        1.87
       ],
       "overlaps_detail": [],
       "png": {
@@ -106,13 +138,13 @@
       "pdf_images": 0,
       "n_tokens": 66,
       "min_font_pt": 8.5,
-      "min_edge_mm": 2.85,
+      "min_edge_mm": 4.53,
       "overlap_pairs": 0,
-      "min_clearance_pt": 1.86,
+      "min_clearance_pt": 1.82,
       "closest_pair": [
         "Spatial",
         "2\u00b0",
-        1.86
+        1.82
       ],
       "overlaps_detail": [],
       "png": {
@@ -138,13 +170,13 @@
       "pdf_images": 0,
       "n_tokens": 72,
       "min_font_pt": 8.5,
-      "min_edge_mm": 3.91,
+      "min_edge_mm": 4.78,
       "overlap_pairs": 0,
-      "min_clearance_pt": 2.27,
+      "min_clearance_pt": 1.54,
       "closest_pair": [
-        "Mortality (M)",
-        "Stock diff. net",
-        2.27
+        "270\u00d7 gap",
+        "at 105 ha",
+        1.54
       ],
       "overlaps_detail": [],
       "png": {
@@ -170,13 +202,13 @@
       "pdf_images": 0,
       "n_tokens": 60,
       "min_font_pt": 8.5,
-      "min_edge_mm": 3.45,
+      "min_edge_mm": 4.93,
       "overlap_pairs": 0,
-      "min_clearance_pt": 1.79,
+      "min_clearance_pt": 1.96,
       "closest_pair": [
         "Pre-t1 5-yr",
         "(66\u201387%)",
-        1.79
+        1.96
       ],
       "overlaps_detail": [],
       "png": {
@@ -202,13 +234,13 @@
       "pdf_images": 0,
       "n_tokens": 64,
       "min_font_pt": 8.5,
-      "min_edge_mm": 5.63,
+      "min_edge_mm": 5.62,
       "overlap_pairs": 0,
-      "min_clearance_pt": 1.88,
+      "min_clearance_pt": 2.06,
       "closest_pair": [
-        "92.7% of ceiling",
-        "at k = 50",
-        1.88
+        "Spatial P",
+        "(-17% w)",
+        2.06
       ],
       "overlaps_detail": [],
       "png": {
@@ -234,13 +266,13 @@
       "pdf_images": 0,
       "n_tokens": 67,
       "min_font_pt": 8.5,
-      "min_edge_mm": 3.02,
+      "min_edge_mm": 2.99,
       "overlap_pairs": 0,
-      "min_clearance_pt": 1.65,
+      "min_clearance_pt": 1.7,
       "closest_pair": [
-        "EU/NA:",
-        "2.4\u00d7 vs 1.9\u00d7",
-        1.65
+        "Africa intact",
+        "(Hubau, n=339)",
+        1.7
       ],
       "overlaps_detail": [],
       "png": {
@@ -268,11 +300,11 @@
       "min_font_pt": 8.5,
       "min_edge_mm": 2.1,
       "overlap_pairs": 0,
-      "min_clearance_pt": 2.23,
+      "min_clearance_pt": 2.15,
       "closest_pair": [
         "25",
         "Creditable 5-yr removals retained (%)",
-        2.23
+        2.15
       ],
       "overlaps_detail": [],
       "png": {
