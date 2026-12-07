@@ -3,163 +3,29 @@
   "n_pass": 10,
   "results": [
     {
-      "file": "ED_Fig1.pdf",
-      "passed": true,
-      "width_mm": 159.2,
-      "height_mm": 108.0,
-      "pdf_images": 0,
-      "n_tokens": 48,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 3.18,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.7,
-      "closest_pair": [
-        "La Selva",
-        "1-yr",
-        1.7
-      ],
-      "overlaps_detail": [],
-      "png": {
-        "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 2551
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
-      }
-    },
-    {
-      "file": "ED_Fig2.pdf",
-      "passed": true,
-      "width_mm": 159.2,
-      "height_mm": 202.0,
-      "pdf_images": 0,
-      "n_tokens": 40,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 3.18,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.96,
-      "closest_pair": [
-        "R\u00b2 = 0.15",
-        "MAE = 1.28",
-        1.96
-      ],
-      "overlaps_detail": [],
-      "png": {
-        "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 4771
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
-      }
-    },
-    {
-      "file": "ED_Fig3.pdf",
+      "file": "Fig1.pdf",
       "passed": true,
       "width_mm": 159.2,
       "height_mm": 138.99,
       "pdf_images": 7,
-      "n_tokens": 70,
-      "min_font_pt": 7.5,
-      "min_edge_mm": 1.76,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 2.45,
-      "closest_pair": [
-        "Coupled",
-        "Temporal",
-        2.45
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 7.7,
       "png": {
         "mode": "RGB",
         "width_px": 3761,
         "height_px": 3284
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
-      }
-    },
-    {
-      "file": "Fig1.pdf",
-      "passed": true,
-      "width_mm": 159.2,
-      "height_mm": 194.0,
-      "pdf_images": 0,
-      "n_tokens": 26,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 3.18,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.87,
-      "closest_pair": [
-        "Coupled wins 78.5%",
-        "Median gain +0.62",
-        1.87
-      ],
-      "overlaps_detail": [],
-      "png": {
-        "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 4582
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
       }
     },
     {
       "file": "Fig2.pdf",
       "passed": true,
       "width_mm": 159.2,
-      "height_mm": 156.0,
+      "height_mm": 193.0,
       "pdf_images": 0,
-      "n_tokens": 66,
       "min_font_pt": 8.5,
-      "min_edge_mm": 4.53,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.82,
-      "closest_pair": [
-        "Spatial",
-        "2\u00b0",
-        1.82
-      ],
-      "overlaps_detail": [],
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 3685
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 4560
       }
     },
     {
@@ -168,30 +34,11 @@
       "width_mm": 159.2,
       "height_mm": 162.0,
       "pdf_images": 0,
-      "n_tokens": 72,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 4.78,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.54,
-      "closest_pair": [
-        "270\u00d7 gap",
-        "at 105 ha",
-        1.54
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 6.89,
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 3826
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 3827
       }
     },
     {
@@ -200,126 +47,89 @@
       "width_mm": 159.2,
       "height_mm": 152.0,
       "pdf_images": 0,
-      "n_tokens": 60,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 4.93,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.96,
-      "closest_pair": [
-        "Pre-t1 5-yr",
-        "(66\u201387%)",
-        1.96
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 7.29,
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 3590
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 3591
       }
     },
     {
       "file": "Fig5.pdf",
       "passed": true,
       "width_mm": 159.2,
-      "height_mm": 152.0,
+      "height_mm": 194.0,
       "pdf_images": 0,
-      "n_tokens": 64,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 5.62,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 2.06,
-      "closest_pair": [
-        "Spatial P",
-        "(-17% w)",
-        2.06
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 7.29,
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 3590
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 4583
       }
     },
     {
       "file": "Fig6.pdf",
       "passed": true,
       "width_mm": 159.2,
-      "height_mm": 152.0,
+      "height_mm": 156.0,
       "pdf_images": 0,
-      "n_tokens": 67,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 2.99,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 1.7,
-      "closest_pair": [
-        "Africa intact",
-        "(Hubau, n=339)",
-        1.7
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 7.29,
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 3590
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 3686
       }
     },
     {
       "file": "Fig7.pdf",
       "passed": true,
       "width_mm": 159.2,
-      "height_mm": 193.0,
+      "height_mm": 152.0,
       "pdf_images": 0,
-      "n_tokens": 83,
-      "min_font_pt": 8.5,
-      "min_edge_mm": 2.1,
-      "overlap_pairs": 0,
-      "min_clearance_pt": 2.15,
-      "closest_pair": [
-        "25",
-        "Creditable 5-yr removals retained (%)",
-        2.15
-      ],
-      "overlaps_detail": [],
+      "min_font_pt": 6.89,
       "png": {
         "mode": "RGB",
-        "width_px": 3760,
-        "height_px": 4559
-      },
-      "checks": {
-        "width_ok": true,
-        "vector_ok": true,
-        "font_ok": true,
-        "edge_ok": true,
-        "overlap_ok": true,
-        "clearance_ok": true,
-        "png_ok": true
+        "width_px": 3761,
+        "height_px": 3591
+      }
+    },
+    {
+      "file": "Fig8.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 152.0,
+      "pdf_images": 0,
+      "min_font_pt": 7.29,
+      "png": {
+        "mode": "RGB",
+        "width_px": 3761,
+        "height_px": 3591
+      }
+    },
+    {
+      "file": "ED_Fig1.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 108.0,
+      "pdf_images": 0,
+      "min_font_pt": 7.29,
+      "png": {
+        "mode": "RGB",
+        "width_px": 3761,
+        "height_px": 2552
+      }
+    },
+    {
+      "file": "ED_Fig2.pdf",
+      "passed": true,
+      "width_mm": 159.2,
+      "height_mm": 202.0,
+      "pdf_images": 0,
+      "min_font_pt": 7.29,
+      "png": {
+        "mode": "RGB",
+        "width_px": 3761,
+        "height_px": 4772
       }
     }
   ]
