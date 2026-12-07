@@ -1,7 +1,7 @@
 {
   "title": "Mass-conserving temporal modeling exposes hidden forest carbon turnover and delayed mortality: replication package",
   "upload_type": "software",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_date": "2026-12-07",
   "creators": [
     {
@@ -10,7 +10,7 @@
       "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences, Xishuangbanna 666303, China; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation, Menglun 666303, China; University of Chinese Academy of Sciences, Beijing 100049, China"
     }
   ],
-  "description": "Reproducible coordinate-free, mass-conserving temporal modeling scripts (coupled multi-output gradient-boosted trees, Fourier ResNet, and 16-year causal TCN), six-tier spatial aggregation and Haversine residual semivariogram pipelines, dated AlphaEarth and NEON matched-support sensitivity audits (v1.1.0), external eddy-covariance and pantropical audit tables, flux MRV cost-certainty Pareto frontier analyses (ART TREES v2.0 and Verra VM0047 v1.1), and 159.20 mm pure-vector figures for Mass-conserving temporal modeling exposes hidden forest carbon turnover and delayed mortality (preprint v1.2.0).",
+  "description": "Reproducible coordinate-free, mass-conserving temporal modeling scripts (coupled multi-output gradient-boosted trees, Fourier ResNet, and 16-year causal TCN), six-tier spatial aggregation and Haversine residual semivariogram pipelines, dated AlphaEarth and NEON matched-support sensitivity audits, external eddy-covariance and pantropical audit tables, flux MRV cost-certainty Pareto frontier analyses (ART TREES v2.0 and Verra VM0047 v1.1), and 159.20 mm publication figures (including upgraded 3D+2D Extended Data Fig. 3 with authentic 0.5-deg Eastern North America forcing and flux thumbnails) for Mass-conserving temporal modeling exposes hidden forest carbon turnover and delayed mortality (preprint v1.2.1).",
   "access_right": "open",
   "license": "MIT",
   "keywords": [
@@ -29,20 +29,14 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.24917826",
+      "identifier": "10.5281/zenodo.24918996",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.24891501",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24837438",
-      "relation": "references",
+      "identifier": "10.5281/zenodo.24920374",
+      "relation": "continues",
       "resource_type": "publication-preprint",
       "scheme": "doi"
     }

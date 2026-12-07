@@ -1,4 +1,4 @@
-"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.1.0)."""
+"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.1.1)."""
 import csv
 import hashlib
 import json
@@ -18,7 +18,6 @@ def main() -> None:
         assert p.exists(), f"Missing packaged file: {rel}"
         assert sha256_file(p) == expected, f"SHA-256 digest mismatch on {rel}"
 
-    # 1. Verify Phase 1b lambda=0.25 coupled ensemble spatial/forward/double-holdout metrics
     with (ROOT / "results/phase1b_calibration_lagkernel/phase1b_lam025_metrics.csv").open(encoding="utf-8") as fh:
         m1b = list(csv.DictReader(fh))
     p4_sp = [r for r in m1b if r["protocol"] == "spatial_2deg" and r["fold"] == "pooled"
@@ -34,14 +33,12 @@ def main() -> None:
     assert abs(float(p4_dh["mae"]) - 2.084) < 0.002, p4_dh
     assert abs(float(p4_dh["r2"]) - 0.222) < 0.002, p4_dh
 
-    # 2. Verify hidden-turnover zero-net AUROC
     with (ROOT / "results/phase1b_calibration_lagkernel/phase1b_lam025_zero_net.csv").open(encoding="utf-8") as fh:
         zn = list(csv.DictReader(fh))
     zn_sp = [r for r in zn if r["protocol"] == "spatial_2deg" and r["fold"] == "pooled"
              and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Turnover_yr"][0]
     assert abs(float(zn_sp["auroc_turnover_extremes"]) - 0.913) < 0.002, zn_sp
 
-    # 3. Verify Phase 2 multiscale covariance summary (646 km vs 295 km ranges, 78.5% dominance, 270x gap)
     ms = json.loads((ROOT / "results/phase2_multiscale_mrv/MULTISCALE_SPATIAL_SUMMARY.json").read_text(encoding="utf-8"))
     assert abs(float(ms["variogram_fits"]["P4_Coupled_Ensemble__M_yr"]["range_km"]) - 646.46) < 2.0
     assert abs(float(ms["variogram_fits"]["P4_Coupled_Ensemble__P_yr"]["range_km"]) - 295.32) < 2.0
@@ -53,7 +50,6 @@ def main() -> None:
     ratio_100k = float(ac100k["cov_aware_rmse"]) / float(ac100k["naive_iid_se"])
     assert abs(ratio_100k - 270.0) < 15.0, ratio_100k
 
-    # 4. Verify Flux MRV Pareto frontier & registry deductions (Fig. 7)
     with (ROOT / "results/phase2_multiscale_mrv/flux_mrv_pareto_technologies.csv").open(encoding="utf-8") as fh:
         mrv = {r["tech_id"]: r for r in csv.DictReader(fh)}
     assert abs(float(mrv["T5_CoupledEns"]["certainty_pct"]) - 84.97) < 0.05
@@ -61,14 +57,12 @@ def main() -> None:
     assert abs(float(mrv["T5_CoupledEns"]["verra_vm0047_retained_pct"]) - 50.52) < 0.05
     assert float(mrv["T1_StockDiff"]["verra_vm0047_retained_pct"]) == 0.0
 
-    # 5. Verify Track B external validation summary (120 multi-year towers, 802 windows, 514 Hubau plots)
     tb = json.loads((ROOT / "results/trackB_external_validation/TRACKB_EXTERNAL_EVAL_SUMMARY.json").read_text(encoding="utf-8"))
     assert int(tb["fluxnet_multiyear_towers"]) == 120
     assert int(tb["fluxnet_rolling_3yr_windows"]) == 802
     n_hubau = sum(int(x["n_plots"]) for x in tb["hubau2020_pantropical"] if x["era"] == "All_Years")
     assert n_hubau == 514, n_hubau
 
-    # 6. Verify v1.2 methodological sensitivity archive (AlphaEarth omit_closing_2022 + NEON matched 134 ALS)
     v12 = json.loads((ROOT / "results/audit_v1_2/v1_2_sensitivity_receipt.json").read_text(encoding="utf-8"))
     v12_rows = v12["results"]
     ae_omit_base = [r for r in v12_rows if r.get("analysis") == "global_net" and r.get("design") == "omit_closing_2022"
@@ -87,18 +81,20 @@ def main() -> None:
     assert int(neon_m_h["n"]) == 134 and abs(float(neon_m_h["r2"]) - (-0.0248)) < 0.001
     assert int(neon_m_a["n"]) == 134 and abs(float(neon_m_a["r2"]) - 0.2341) < 0.001
 
-    # 7. Verify all 10 pure-vector figure PDFs (exact 159.20 mm width, 0 embedded rasters)
     pdf_count = 0
     try:
         import pymupdf
         for pdf_file in sorted((ROOT / "figures").glob("*.pdf")):
             with pymupdf.open(pdf_file) as doc:
                 assert len(doc) == 1, f"{pdf_file.name} must be single-page"
-                assert len(doc[0].get_images()) == 0, f"{pdf_file.name} has embedded raster!"
+                expected_imgs = 7 if pdf_file.name == "ED_Fig3.pdf" else 0
+                assert len(doc[0].get_images()) == expected_imgs, (
+                    f"{pdf_file.name} expected {expected_imgs} images, found {len(doc[0].get_images())}"
+                )
                 w_mm = doc[0].rect.width * 25.4 / 72.0
                 assert abs(w_mm - 159.2) < 0.25, f"{pdf_file.name} width={w_mm:.2f} mm"
                 pdf_count += 1
-        assert pdf_count == 10, f"Expected 10 pure-vector figure PDFs, found {pdf_count}"
+        assert pdf_count == 10, f"Expected 10 figure PDFs, found {pdf_count}"
     except ImportError:
         pdf_count = len(list((ROOT / "figures").glob("*.pdf")))
         assert pdf_count == 10
@@ -107,7 +103,7 @@ def main() -> None:
         f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.549/1.900/2.084, AUROC 0.913), "
         f"semivariogram ranges (646 vs 295 km; 270x gap), Flux MRV Pareto (85.0% certainty; 81.0% ART / 50.5% Verra), "
         f"external audits (120 multi-year towers; 514 Hubau plots), v1.2 sensitivity audits (972 omit-2022, 134 NEON ALS pairs), "
-        f"and {pdf_count} pure-vector 159.20 mm figure PDFs."
+        f"and {pdf_count} 159.20 mm publication figure PDFs (9 pure-vector + ED_Fig3 with 7 real spatial thumbnails)."
     )
     print("ALL_REPLICATION_CHECKS_PASS")
 
