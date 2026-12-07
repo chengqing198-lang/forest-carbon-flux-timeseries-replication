@@ -767,7 +767,7 @@ def build_elevated_ed1(ci):
 
     b_cfg = [
         ("Coupled ensemble", "P4_FluxFusion_ValOpt", "P4", C_TEAL, "-", "o", 2.0),
-        ("24-yr causal TCN", "P3_FluxSeqNet_CoordFree", "P3", C_SLATE, "--", "^", 1.4),
+        ("16-yr causal TCN", "P3_FluxSeqNet_CoordFree", "P3", C_SLATE, "--", "^", 1.4),
         ("Direct net flux", "B2_Stage0", "B2", C_GRAY, "-.", "s", 1.3),
         ("Uncoupled gain–loss", "B3_Poisson_Stage0", "B3", C_TERRA, ":", "D", 1.35),
     ]
