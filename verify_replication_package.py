@@ -1,4 +1,4 @@
-"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package."""
+"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.1.0)."""
 import csv
 import hashlib
 import json
@@ -23,8 +23,16 @@ def main() -> None:
         m1b = list(csv.DictReader(fh))
     p4_sp = [r for r in m1b if r["protocol"] == "spatial_2deg" and r["fold"] == "pooled"
              and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
-    assert abs(float(p4_sp["mae"]) - 1.552) < 0.005, p4_sp
-    assert abs(float(p4_sp["r2"]) - 0.517) < 0.005, p4_sp
+    assert abs(float(p4_sp["mae"]) - 1.549) < 0.002, p4_sp
+    assert abs(float(p4_sp["r2"]) - 0.516) < 0.002, p4_sp
+    p4_fw = [r for r in m1b if r["protocol"] == "forward_2017" and r["fold"] == "pooled"
+             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
+    assert abs(float(p4_fw["mae"]) - 1.900) < 0.002, p4_fw
+    assert abs(float(p4_fw["r2"]) - 0.371) < 0.002, p4_fw
+    p4_dh = [r for r in m1b if r["protocol"] == "double_holdout" and r["fold"] == "pooled"
+             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
+    assert abs(float(p4_dh["mae"]) - 2.084) < 0.002, p4_dh
+    assert abs(float(p4_dh["r2"]) - 0.222) < 0.002, p4_dh
 
     # 2. Verify hidden-turnover zero-net AUROC
     with (ROOT / "results/phase1b_calibration_lagkernel/phase1b_lam025_zero_net.csv").open(encoding="utf-8") as fh:
@@ -60,7 +68,26 @@ def main() -> None:
     n_hubau = sum(int(x["n_plots"]) for x in tb["hubau2020_pantropical"] if x["era"] == "All_Years")
     assert n_hubau == 514, n_hubau
 
-    # 6. Verify all 9 pure-vector figure PDFs (exact 159.20 mm width, 0 embedded rasters)
+    # 6. Verify v1.2 methodological sensitivity archive (AlphaEarth omit_closing_2022 + NEON matched 134 ALS)
+    v12 = json.loads((ROOT / "results/audit_v1_2/v1_2_sensitivity_receipt.json").read_text(encoding="utf-8"))
+    v12_rows = v12["results"]
+    ae_omit_base = [r for r in v12_rows if r.get("analysis") == "global_net" and r.get("design") == "omit_closing_2022"
+                    and r.get("model") == "Base" and r.get("mortality_loss") == "Poisson"][0]
+    ae_omit_pca = [r for r in v12_rows if r.get("analysis") == "global_net" and r.get("design") == "omit_closing_2022"
+                   and r.get("model") == "Base+PCA16+4yr_norm" and r.get("mortality_loss") == "Poisson"][0]
+    assert int(ae_omit_base["n"]) == 972 and abs(float(ae_omit_base["r2"]) - 0.0921) < 0.001
+    assert abs(float(ae_omit_pca["r2"]) - 0.0679) < 0.001
+    neon_rem = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("design") == "remove_2021_22_increment"
+                and r.get("model") == "B3_hurdle"][0]
+    assert abs(float(neon_rem["r2"]) - (-0.0355)) < 0.001
+    neon_m_h = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("support") == "common_timely_ALS_pairs"
+                and r.get("model") == "B3_hurdle"][0]
+    neon_m_a = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("support") == "common_timely_ALS_pairs"
+                and r.get("model") == "ALS_1m_causal_observed_pairs"][0]
+    assert int(neon_m_h["n"]) == 134 and abs(float(neon_m_h["r2"]) - (-0.0248)) < 0.001
+    assert int(neon_m_a["n"]) == 134 and abs(float(neon_m_a["r2"]) - 0.2341) < 0.001
+
+    # 7. Verify all 10 pure-vector figure PDFs (exact 159.20 mm width, 0 embedded rasters)
     pdf_count = 0
     try:
         import pymupdf
@@ -77,9 +104,10 @@ def main() -> None:
         assert pdf_count == 10
 
     print(
-        f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.552, AUROC 0.913), "
+        f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.549/1.900/2.084, AUROC 0.913), "
         f"semivariogram ranges (646 vs 295 km; 270x gap), Flux MRV Pareto (85.0% certainty; 81.0% ART / 50.5% Verra), "
-        f"external audits (120 multi-year towers; 514 Hubau plots), and {pdf_count} pure-vector 159.20 mm figure PDFs."
+        f"external audits (120 multi-year towers; 514 Hubau plots), v1.2 sensitivity audits (972 omit-2022, 134 NEON ALS pairs), "
+        f"and {pdf_count} pure-vector 159.20 mm figure PDFs."
     )
     print("ALL_REPLICATION_CHECKS_PASS")
 
