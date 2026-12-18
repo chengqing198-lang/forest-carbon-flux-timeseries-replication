@@ -1,112 +1,53 @@
-"""Offline integrity & numerical parity verifier for the Forest Carbon Flux Timeseries replication package (v1.2.0)."""
-import csv
-import hashlib
-import json
+﻿"""Verify archived inputs, predictions, supplied files and derived identities."""
 from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent
-
-
-def sha256_file(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
-
-
-def main() -> None:
-    manifest = json.loads((ROOT / "SHA256SUMS.json").read_text(encoding="utf-8"))
-    for rel, expected in manifest.items():
-        p = ROOT / rel
-        assert p.exists(), f"Missing packaged file: {rel}"
-        assert sha256_file(p) == expected, f"SHA-256 digest mismatch on {rel}"
-
-    with (ROOT / "results/phase1b_calibration_lagkernel/phase1b_lam025_metrics.csv").open(encoding="utf-8") as fh:
-        m1b = list(csv.DictReader(fh))
-    p4_sp = [r for r in m1b if r["protocol"] == "spatial_2deg" and r["fold"] == "pooled"
-             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
-    assert abs(float(p4_sp["mae"]) - 1.549) < 0.002, p4_sp
-    assert abs(float(p4_sp["r2"]) - 0.516) < 0.002, p4_sp
-    p4_fw = [r for r in m1b if r["protocol"] == "forward_2017" and r["fold"] == "pooled"
-             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
-    assert abs(float(p4_fw["mae"]) - 1.900) < 0.002, p4_fw
-    assert abs(float(p4_fw["r2"]) - 0.371) < 0.002, p4_fw
-    p4_dh = [r for r in m1b if r["protocol"] == "double_holdout" and r["fold"] == "pooled"
-             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Net_yr"][0]
-    assert abs(float(p4_dh["mae"]) - 2.084) < 0.002, p4_dh
-    assert abs(float(p4_dh["r2"]) - 0.222) < 0.002, p4_dh
-
-    with (ROOT / "results/phase1b_calibration_lagkernel/phase1b_lam025_zero_net.csv").open(encoding="utf-8") as fh:
-        zn = list(csv.DictReader(fh))
-    zn_sp = [r for r in zn if r["protocol"] == "spatial_2deg" and r["fold"] == "pooled"
-             and r["arm"] == "P4_Fusion_Lam025_Equal" and r["target"] == "Turnover_yr"][0]
-    assert abs(float(zn_sp["auroc_turnover_extremes"]) - 0.913) < 0.002, zn_sp
-
-    ms = json.loads((ROOT / "results/phase2_multiscale_mrv/MULTISCALE_SPATIAL_SUMMARY.json").read_text(encoding="utf-8"))
-    assert abs(float(ms["variogram_fits"]["P4_Coupled_Ensemble__M_yr"]["range_km"]) - 646.46) < 2.0
-    assert abs(float(ms["variogram_fits"]["P4_Coupled_Ensemble__P_yr"]["range_km"]) - 295.32) < 2.0
-    assert abs(float(ms["frac_cells_p4_beats_b1"]) - 0.7848) < 0.005
-    with (ROOT / "results/phase2_multiscale_mrv/multiscale_area_covariance_curves.csv").open(encoding="utf-8") as fh:
-        ac = list(csv.DictReader(fh))
-    ac100k = [r for r in ac if r["arm"] == "P4_Coupled_Ensemble" and r["target"] == "Net_yr"
-              and abs(float(r["area_ha"]) - 100000.0) < 1.0][0]
-    ratio_100k = float(ac100k["cov_aware_rmse"]) / float(ac100k["naive_iid_se"])
-    assert abs(ratio_100k - 270.0) < 15.0, ratio_100k
-
-    with (ROOT / "results/phase2_multiscale_mrv/flux_mrv_pareto_technologies.csv").open(encoding="utf-8") as fh:
-        mrv = {r["tech_id"]: r for r in csv.DictReader(fh)}
-    assert abs(float(mrv["T5_CoupledEns"]["certainty_pct"]) - 84.97) < 0.05
-    assert abs(float(mrv["T5_CoupledEns"]["art_trees_retained_pct"]) - 81.04) < 0.05
-    assert abs(float(mrv["T5_CoupledEns"]["verra_vm0047_retained_pct"]) - 50.52) < 0.05
-    assert float(mrv["T1_StockDiff"]["verra_vm0047_retained_pct"]) == 0.0
-
-    tb = json.loads((ROOT / "results/trackB_external_validation/TRACKB_EXTERNAL_EVAL_SUMMARY.json").read_text(encoding="utf-8"))
-    assert int(tb["fluxnet_multiyear_towers"]) == 120
-    assert int(tb["fluxnet_rolling_3yr_windows"]) == 802
-    n_hubau = sum(int(x["n_plots"]) for x in tb["hubau2020_pantropical"] if x["era"] == "All_Years")
-    assert n_hubau == 514, n_hubau
-
-    v12 = json.loads((ROOT / "results/audit_v1_2/v1_2_sensitivity_receipt.json").read_text(encoding="utf-8"))
-    v12_rows = v12["results"]
-    ae_omit_base = [r for r in v12_rows if r.get("analysis") == "global_net" and r.get("design") == "omit_closing_2022"
-                    and r.get("model") == "Base" and r.get("mortality_loss") == "Poisson"][0]
-    ae_omit_pca = [r for r in v12_rows if r.get("analysis") == "global_net" and r.get("design") == "omit_closing_2022"
-                   and r.get("model") == "Base+PCA16+4yr_norm" and r.get("mortality_loss") == "Poisson"][0]
-    assert int(ae_omit_base["n"]) == 972 and abs(float(ae_omit_base["r2"]) - 0.0921) < 0.001
-    assert abs(float(ae_omit_pca["r2"]) - 0.0679) < 0.001
-    neon_rem = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("design") == "remove_2021_22_increment"
-                and r.get("model") == "B3_hurdle"][0]
-    assert abs(float(neon_rem["r2"]) - (-0.0355)) < 0.001
-    neon_m_h = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("support") == "common_timely_ALS_pairs"
-                and r.get("model") == "B3_hurdle"][0]
-    neon_m_a = [r for r in v12_rows if r.get("analysis") == "neon_net" and r.get("support") == "common_timely_ALS_pairs"
-                and r.get("model") == "ALS_1m_causal_observed_pairs"][0]
-    assert int(neon_m_h["n"]) == 134 and abs(float(neon_m_h["r2"]) - (-0.0248)) < 0.001
-    assert int(neon_m_a["n"]) == 134 and abs(float(neon_m_a["r2"]) - 0.2341) < 0.001
-
-    pdf_count = 0
-    try:
-        import pymupdf
-        for pdf_file in sorted((ROOT / "figures").glob("*.pdf")):
-            with pymupdf.open(pdf_file) as doc:
-                assert len(doc) == 1, f"{pdf_file.name} must be single-page"
-                expected_imgs = 7 if pdf_file.name == "Fig1.pdf" else 0
-                assert len(doc[0].get_images()) == expected_imgs, (
-                    f"{pdf_file.name} expected {expected_imgs} images, found {len(doc[0].get_images())}"
-                )
-                w_mm = doc[0].rect.width * 25.4 / 72.0
-                assert abs(w_mm - 159.2) < 0.25, f"{pdf_file.name} width={w_mm:.2f} mm"
-                pdf_count += 1
-        assert pdf_count == 10, f"Expected 10 figure PDFs, found {pdf_count}"
-    except ImportError:
-        pdf_count = len(list((ROOT / "figures").glob("*.pdf")))
-        assert pdf_count == 10
-
-    print(
-        f"Verified {len(manifest)} SHA-256 file digests, coupled flux benchmarks (MAE 1.549/1.900/2.084, AUROC 0.913), "
-        f"semivariogram ranges (646 vs 295 km; 270x gap), Flux MRV Pareto (85.0% certainty; 81.0% ART / 50.5% Verra), "
-        f"external audits (120 multi-year towers; 514 Hubau plots), v1.2 sensitivity audits (972 omit-2022, 134 NEON ALS pairs), "
-        f"and {pdf_count} 159.20 mm publication figure PDFs (9 pure-vector + Fig1 with 7 real spatial thumbnails)."
-    )
-    print("ALL_REPLICATION_CHECKS_PASS")
-
-
-if __name__ == "__main__":
-    main()
+import hashlib,json,sys
+import numpy as np
+import pandas as pd
+from sklearn.neighbors import BallTree
+ROOT=Path(__file__).resolve().parent
+D=ROOT/'results/v1_4_0'
+def verify():
+    assert __debug__
+    manifest=json.loads((ROOT/'SHA256SUMS.json').read_text())
+    for name,h in manifest.items():
+        p=ROOT/name
+        assert ROOT in p.resolve().parents and p.is_file(),name
+        assert hashlib.sha256(p.read_bytes()).hexdigest()==h,name
+    receipt=json.loads((D/'FULL_RECEIPT.json').read_text())
+    assert receipt['n_straddling']==receipt['max_mass_residual']==receipt['n_nan_inf']==0
+    assert receipt['model_archives']==342 and receipt['n_ladder_blocks']==611
+    for k,h in receipt['output_sha256'].items():
+        if '474k' not in k:assert manifest['results/v1_4_0/'+k]==h
+    f=pd.read_parquet(D/'fold_assignments.parquet')
+    assert len(f)==17264 and f.block_2deg.nunique()==395
+    assert (f.block_2deg==(f.cell_id//720//4)*180+f.cell_id%720//4).all()
+    assert f.groupby('block_2deg').spatial_fold.nunique().max()==1
+    coords=np.radians(f[['lat','lon']].values)
+    for k in range(5):
+        def role(p):return f['role_spatial_5deg_'+p+'_'+str(k)].values
+        b,c=role('buffer500km'),role('size_control')
+        np.testing.assert_array_equal(b==3,c==3)
+        assert [sum(b==i) for i in [1,2]]==[sum(c==i) for i in [1,2]]
+        tr=np.isin(b,[1,2])
+        distance=BallTree(coords[tr],metric='haversine').query(coords[b==3],k=1)[0].min()*6371.0088
+        assert distance>=500
+    met=pd.read_csv(D/'metrics.csv')
+    for name,key in zip(['regional','forward','double','control','buffer','LOCO'],['spatial_2','forward','double','spatial_5deg_size','spatial_5deg_buf','LOCO']):
+        with np.load(next(D.glob('*oof_'+key+'*.npz'))) as v:
+            idx=v['panel_index'];y=v['truth']
+            assert np.array_equal(f.cell_id.values[idx],v['cell_id'])
+            assert np.array_equal(f.t2_yr.values[idx],v['t2_yr'])
+            assert np.isfinite(y).all()
+            np.testing.assert_allclose(np.mean([v[k] for k in v.files[-4:-1]],axis=0),v['P4_FluxFusion_Equal'],atol=1e-8)
+            for k in v.files[-8:]:
+                x=v[k];assert np.isfinite(x).all()
+                if x.ndim==2:
+                    if k.startswith('P'):
+                        np.testing.assert_allclose(x[:,0]-x[:,1],x[:,2],atol=1e-8)
+                        np.testing.assert_allclose(x[:,0]+x[:,1],x[:,3],atol=1e-8)
+                    x=x[:,2]
+                e=x-y[:,2]
+                z=met[(met.protocol==name)&(met.arm==k[:2])&(met.target=='Net')].iloc[0]
+                np.testing.assert_allclose([z.mae,z.rmse,z.r2],[abs(e).mean(),np.mean(e**2)**.5,1-np.mean(e**2)/y[:,2].var()],atol=1e-9)
+    print('PASS',len(manifest),'SHA-256 digests, 6 protocols, 48 net estimates, 5 distance and size controls')
+if __name__=='__main__':verify()

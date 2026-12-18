@@ -1,14 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite this software and the accompanying preprint when using the mass-conserving forest carbon flux models, spatial error covariance scaling tables, carbon-registry MRV Pareto frontier, methodological sensitivity audits, or figures."
-title: "Covariance-aware flux verification reshapes creditable removals in forest carbon registries: replication package"
+message: "Please cite this release and the accompanying study."
+title: "Spatial dependence in forest biomass flux errors and its implications for uncertainty deductions"
+version: "1.4.0"
 type: software
 authors:
   - family-names: Wang
     given-names: Chenchen
     orcid: "https://orcid.org/0009-0005-4884-3861"
-    email: "wangchengzhi22@mails.ucas.ac.cn"
-version: "1.2.0"
-date-released: "2026-12-07"
 license: MIT
-repository-code: "https://github.com/chengqing198-lang/forest-carbon-flux-timeseries-replication"
-doi: "10.5281/zenodo.24898174"

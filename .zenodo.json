@@ -1,43 +1,19 @@
 {
-  "title": "Covariance-aware flux verification reshapes creditable removals in forest carbon registries: replication package",
-  "upload_type": "software",
-  "version": "1.2.0",
-  "publication_date": "2026-12-07",
+  "title": "Spatial dependence in forest biomass flux errors and its implications for uncertainty deductions",
+  "version": "1.4.0",
   "creators": [
     {
       "name": "Wang, Chenchen",
-      "orcid": "0009-0005-4884-3861",
-      "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences, Xishuangbanna 666303, China; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation, Menglun 666303, China; University of Chinese Academy of Sciences, Beijing 100049, China"
+      "orcid": "0009-0005-4884-3861"
     }
   ],
-  "description": "Reproducible coordinate-free, mass-conserving temporal modeling scripts (coupled multi-output gradient-boosted trees, Fourier ResNet, and 16-year causal TCN), six-tier spatial aggregation and Haversine residual semivariogram pipelines, carbon-registry MRV cost-certainty Pareto frontier analyses (ART TREES v2.0 and Verra VM0047 v1.1), cross-continent L2-SP onboarding and split-conformal tail audits, dated AlphaEarth and NEON matched-support sensitivity checks, external eddy-covariance and pantropical audit tables, and 159.20 mm unified Times New Roman publication figures (Main Figures 1\u20138 including promoted Main Figure 1 architecture and Figure 2 registry frontier, plus Extended Data Figures 1\u20132) for Covariance-aware flux verification reshapes creditable removals in forest carbon registries (Zenodo Preprint v1.3.0, Concept DOI 10.5281/zenodo.24891501).",
-  "access_right": "open",
+  "upload_type": "software",
   "license": "MIT",
+  "description": "Held-out forest biomass flux estimates, spatial covariance analysis and simulated deduction scenarios. Original derived data and figures are licensed under CC BY 4.0.",
   "keywords": [
-    "forest carbon flux",
-    "carbon registries",
-    "Verra VM0047",
-    "ART TREES",
-    "spatial error covariance",
-    "mass conservation",
-    "gross turnover",
-    "tree mortality",
-    "temporal deep learning",
-    "MRV Pareto frontier",
-    "FLUXNET"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "10.5281/zenodo.24891501",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.24837438",
-      "relation": "continues",
-      "resource_type": "publication-preprint",
-      "scheme": "doi"
-    }
+    "forest demography",
+    "spatial dependence",
+    "biomass",
+    "uncertainty"
   ]
 }
