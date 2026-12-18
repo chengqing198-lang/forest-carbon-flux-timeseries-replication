@@ -1,0 +1,18 @@
+{
+  "intervals": 476326,
+  "continents": {
+    "NA": 322338,
+    "EA": 152418,
+    "OC": 671,
+    "AF": 642,
+    "SA": 257
+  },
+  "matched": 474221,
+  "panel": 366710,
+  "post": 119095,
+  "early_starts": 117748,
+  "common_cells": 1562,
+  "common_plots": 0,
+  "max_stock": 9.1552734375e-05,
+  "max_rate": 4.38690185546875e-05
+}
