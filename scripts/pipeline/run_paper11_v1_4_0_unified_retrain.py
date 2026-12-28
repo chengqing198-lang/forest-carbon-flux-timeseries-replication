@@ -1,6 +1,6 @@
 """Paper 11 v1.4.0. Python 3.10+, numpy, pandas, pyarrow, sklearn, torch>=2.3, xgboost>=2.1.
 python run_paper11_v1_4_0_unified_retrain.py --smoke --data-dir ../../data --out-dir smoke_test_out
-python run_paper11_v1_4_0_unified_retrain.py --data-dir /content/data --out-dir /content/out --require-bf16
+python run_paper11_v1_4_0_unified_retrain.py --data-dir DATA_DIR --out-dir OUT_DIR --require-bf16
 Rerun the same command to resume. Use persistent storage for VM replacement.
 Only B1 uses geographic inputs (original two-date state). B1 and B2 are net-only.
 Smoke covers every outer test row but limits training. Never use smoke scores as results.
