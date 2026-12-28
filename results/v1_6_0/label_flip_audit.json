@@ -1,0 +1,290 @@
+{
+  "signature": "3b7ec166bc28e54a399bd06726aa003fbecdd1101340d85adabbba1633d602e2",
+  "protocol": "spatial_2deg_exact395",
+  "fold": 0,
+  "transformation": "All four test targets mapped to -y - 1000 before independent refits",
+  "max_abs_pred_drift": 0.0,
+  "records": [
+    {
+      "arm": "B3",
+      "prediction": "B3",
+      "fold": 0,
+      "scheme": "S0_Global_Pooled",
+      "flipped": 3453,
+      "evaluated": 3453,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1",
+      "fold": 0,
+      "scheme": "S0_Global_Pooled",
+      "flipped": 3453,
+      "evaluated": 3453,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2",
+      "fold": 0,
+      "scheme": "S0_Global_Pooled",
+      "flipped": 3453,
+      "evaluated": 3453,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3",
+      "fold": 0,
+      "scheme": "S0_Global_Pooled",
+      "flipped": 3453,
+      "evaluated": 3453,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4",
+      "fold": 0,
+      "scheme": "S0_Global_Pooled",
+      "flipped": 3453,
+      "evaluated": 3453,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "B3",
+      "prediction": "B3",
+      "fold": 0,
+      "scheme": "S1_Covered_Pooled",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1",
+      "fold": 0,
+      "scheme": "S1_Covered_Pooled",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2",
+      "fold": 0,
+      "scheme": "S1_Covered_Pooled",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3",
+      "fold": 0,
+      "scheme": "S1_Covered_Pooled",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4",
+      "fold": 0,
+      "scheme": "S1_Covered_Pooled",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "B3",
+      "prediction": "B3",
+      "fold": 0,
+      "scheme": "S2_Realm_Conditioned",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1",
+      "fold": 0,
+      "scheme": "S2_Realm_Conditioned",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2",
+      "fold": 0,
+      "scheme": "S2_Realm_Conditioned",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3",
+      "fold": 0,
+      "scheme": "S2_Realm_Conditioned",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4",
+      "fold": 0,
+      "scheme": "S2_Realm_Conditioned",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "B3",
+      "prediction": "B3",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "B3",
+      "prediction": "B3",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    }
+  ],
+  "additional_predictions": [
+    {
+      "arm": "B3",
+      "prediction": "B3_fallback",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P1",
+      "prediction": "P1_fallback",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P2",
+      "prediction": "P2_fallback",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P3",
+      "prediction": "P3_fallback",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4_fallback",
+      "fold": 0,
+      "scheme": "S3_Realm_Stratified",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    },
+    {
+      "arm": "P4",
+      "prediction": "P4_joint",
+      "fold": 0,
+      "scheme": "S4_Hierarchical_Prior_Resid",
+      "flipped": 3453,
+      "evaluated": 3450,
+      "max_abs_pred_drift": 0.0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "protocol": "spatial_5deg_buffer500km",
+  "signature": "3b7ec166bc28e54a399bd06726aa003fbecdd1101340d85adabbba1633d602e2",
+  "provenance": {
+    "sha256": {
+      "trainer": "d4aa10838a849c883a89bf2e0ee9652adbef7470a3acb9aa7f5340a53f0e0571",
+      "core": "9489da32cd431d1895fd1a6751749c0e97f71588aeb9562ce4fe0a205d042b51",
+      "cube": "31fd21e6c6890fc21fe5339e7e1c1ce7273cfb67cc4b5272d0e458382e75eb75",
+      "intervals": "7138bf6c9fd87c89b391fb66d28a6ee82d0c39b1fc0517b5ef5fd068e40bc9e7",
+      "folds": "6ce7d724ca55b1c8c4d0d2aded67c6caae1707d93789f41dfe7e0e4622d68cde"
+    },
+    "torch": "2.14.1+cu130",
+    "xgboost": "3.4.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  },
+  "config": {
+    "device": "cuda",
+    "bf16": false,
+    "cc_major": 7,
+    "gpu": "Tesla T4",
+    "xgb_device": "cuda",
+    "smoke": false,
+    "n_seeds": 3,
+    "max_rounds": 460,
+    "epochs": 65,
+    "max_bin": 256,
+    "loss": {
+      "w_p": 1.0,
+      "w_m": 1.0,
+      "tweedie_p": 1.25,
+      "lambda_net": 0.25,
+      "lambda_turn": 0.1,
+      "delta_net": 1.5,
+      "delta_turn": 2.0
+    },
+    "threads": 2,
+    "seeds": {
+      "B3": [
+        4816
+      ],
+      "P1": [
+        4816,
+        4917,
+        5018
+      ],
+      "P2": [
+        4816,
+        5129,
+        5442
+      ],
+      "P3": [
+        4816,
+        5129,
+        5442
+      ]
+    }
+  },
+  "rows": 17264,
+  "covered_rows": 17167,
+  "native_s3_gap_rows": 1898,
+  "max_mass_residual": 1.7763568394002505e-15,
+  "exact_p4": true,
+  "label_flip_status": "not_applicable",
+  "seconds": 2658.25393913
+}
