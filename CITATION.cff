@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "Please cite this release and the accompanying study."
 title: "Spatial dependence in forest biomass flux errors and its implications for uncertainty deductions"
-version: "1.4.0"
+version: "1.6.0"
 type: software
 authors:
   - family-names: Wang
     given-names: Chenchen
     orcid: "https://orcid.org/0009-0005-4884-3861"
 license: MIT
+date-released: "2026-12-28"
+repository-code: "https://github.com/chengqing198-lang/forest-carbon-flux-timeseries-replication"

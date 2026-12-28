@@ -6,3 +6,4 @@ pyarrow==25.0.0
 matplotlib==3.10.9
 Pillow==13.0.0
 pytest>=7.4
+pymupdf>=1.26

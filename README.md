@@ -1,32 +1,48 @@
+﻿
 # Spatial dependence in forest biomass flux errors and its implications for uncertainty deductions
 
-Chenchen Wang · Release 1.4.0
+Paper 11 · Chenchen Wang · Release 1.6.0 · 2026-12-28
 
-The archive contains all six held-out prediction sets, their fold assignments, the original training receipt and the analysis inputs. The default analysis runs on CPU. From the extracted repository, in an environment with the packages in requirements.txt, run
+This archive supports offline verification of held-out forest biomass flux estimates, spatial covariance and uncertainty deductions. Release 1.6.0 adds a three-seed P4 benchmark of five training schemes across seven sample-covered eco-climatic zones and a California forest offset buffer stress test.
 
-```
+## Verify the archive
+
+From the extracted repository, in a Python environment with `requirements.txt` installed, run
+
+```sh
 python -B verify_replication_package.py
 python -B -m pytest -q -p no:cacheprovider
-python -B scripts/pipeline/run_v1_4_0_downstream_recompute.py
-python -B scripts/figures/plates.py
 ```
 
-Verify the unmodified download first. The last two commands regenerate outputs in place. PDF creation timestamps and numerical libraries can change file digests. Figure generation requires Times New Roman. All paths are resolved relative to the scripts.
+The verifier checks the complete SHA-256 manifest, the six original holdouts and the P4 extension. The tests recompute key P4 estimates from held-out rows and check the archived summaries, fold support, label-flip audit and CARB outcomes.
 
-## Inputs and reconstruction
+## Data and scripts
 
-Files in results/v1_4_0 are identified by the release manifest. FULL_RECEIPT.json records the original training environment, 342 model archives and hashes of the original exports. The original code hash predates documentation cleanup and the optional tree-library import. The release manifest authenticates the distributed source. Training is separate from prediction analysis. The training receipt includes a hash for an interval-level file replaced in this distribution by block sufficient statistics.
+- `results/v1_4_0/` holds the original fold assignments, six out-of-fold prediction archives, training receipt and derived results for the spatial covariance, calibration and deduction analyses. The original analysis and figure scripts are in `scripts/pipeline/` and `scripts/figures/`.
+- `results/v1_6_0/` holds P4 out-of-fold predictions for regional 2°, size-matched 5° and 5° with at least 500 km separation. It also includes fit logs, fold support, zone and cell summaries, matched-support decomposition and the frozen 2019 CARB portfolio stress-test results.
+- `scripts/v1_6_0/` holds the training, summarization and Figure 2 rendering programs. For a P4-only summary from the public predictions, run `python -B scripts/v1_6_0/summarize_p11_v1_6_p4_cloud.py --summary-dir p4_recomputed`. The archived summary tables also include base-arm results. Regenerating those rows requires the matching base-arm predictions. Model fitting requires the two derived GFB3 input parquets, PyTorch and XGBoost. Rendering Figure 2 requires Times New Roman, PyProj, Shapely and Natural Earth 1:110m land polygons supplied with `--land-geojson`.
 
-The six NPZ files include aligned predictions, outcomes and panel keys. The first two dimensions of interest are observation and target. Targets are gain, mortality, net and turnover. B1 and B2 contain only net. Protocol aliases regional, forward, double, control, buffer and LOCO identify 2° spatial, post-2016 closure, joint holdout, size-matched 5°, 500 km exclusion and withheld continent. Rows labelled buffer_remote_cal apply the same distance restriction to calibration outcomes.
+## Figure filenames
 
-For independent input reconstruction, supply the original two derived GFB3 Parquets and the original training outputs to the downstream script with --data DATA_DIR --bundle BUNDLE_DIR. It validates the original SHA-256 digests, rebuilds inventory.json and signals.csv and reduces the 474,221-row ladder to ladder_blocks.csv. The two file names are recorded under config.data_sha256. The optional disturbance.py DATA_DIR command rebuilds pulse.parquet using PyTorch on CPU. That separate sequence experiment uses 32 channels. Its block sums allow recomputing clustered standard errors without fitting a network. The unified training program documents its own training options and requires PyTorch and XGBoost. The original run used PyTorch 2.14.1 and XGBoost 3.4.1. Raw inputs and training weights are outside this archive.
+Each stem under `figures/` is available as PDF and PNG.
 
-## Table and figure guide
+| Manuscript figure | File stem |
+| --- | --- |
+| Figure 1 | `Fig1_Sampling_Map_and_Architecture` |
+| Figure 2 | `Fig2_Realm_Stratification_Map_and_Stats` |
+| Figure 3 | `Fig2` |
+| Figure 4 | `Fig3` |
+| Figure 5 | `Fig4` |
+| Figure 6 | `Fig5` |
+| Figure 7 | `Fig6` |
+| Figure 8 | `Fig8` |
+| Extended Data Figure 1 | `ED_Fig1` |
+| Extended Data Figure 2 | `ED_Fig2` |
+| Supplementary Figure S1 | `Fig7` |
 
-* metrics, paired, auroc and strict_post2016_start contain net comparisons and intervals. The metric file also includes each available component. Binned and window-specific analyses use scales and windows.
-* variograms and ranges include pair counts and bootstrap fits. The area calculation combines plot reference error with P4 block means and within-block variation. The reported ratio is conditional on that model. deductions and mrv_pareto_v1_4_0 describe sensitivity scenarios. The costs and multipliers are assumptions. Only the first six designs have held-out errors.
-* coverage, block_map, reserve and exposure use disjoint calibration and evaluation blocks. The trigger reads contemporaneous signals with validity masks, predictions and architecture spread. The high-mortality label is used only for evaluation. The exposure charge is varied separately from the triggered share.
-* map and hotspots distinguish the prediction-only rule from selection on observed net magnitude. Natural Earth public-domain outlines are simplified in land.json. Seven illustrative eastern North America image tiles accompany the network schematic.
-* tower contains centred exchange and archived woody estimates. fluxnet resamples towers. hubau, selva, neon, adapt, drivers and sweep are separate benchmark tables. The sweep is a single-seed historical comparison. No model in these tables substitutes for the six current test sets.
+## Citation and licensing
 
-See DATA_SOURCES.md for attribution. Code is released under MIT. Original derived data and figures use CC BY 4.0. Third-party source materials retain their respective terms.
+Cite the software Concept DOI [10.5281/zenodo.24898174](https://doi.org/10.5281/zenodo.24898174) and the preprint Concept DOI [10.5281/zenodo.24891501](https://doi.org/10.5281/zenodo.24891501). Author ORCID [0009-0005-4884-3861](https://orcid.org/0009-0005-4884-3861).
+
+Code and tests are MIT. Original derived data and figures are CC BY 4.0. See `DATA_SOURCES.md` for third-party attribution and terms.
+

@@ -1,6 +1,6 @@
 {
   "title": "Spatial dependence in forest biomass flux errors and its implications for uncertainty deductions",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "creators": [
     {
       "name": "Wang, Chenchen",
@@ -9,11 +9,12 @@
   ],
   "upload_type": "software",
   "license": "MIT",
-  "description": "Held-out forest biomass flux estimates, spatial covariance analysis and simulated deduction scenarios. Original derived data and figures are licensed under CC BY 4.0.",
+  "description": "Held-out forest biomass flux estimates, spatial covariance and uncertainty deductions, a five-scheme benchmark across seven sampled eco-climatic zones, and a California forest offset buffer stress test. Archived predictions and summaries support offline verification. Code is MIT licensed. Original derived data and figures are CC BY 4.0.",
   "keywords": [
     "forest demography",
     "spatial dependence",
     "biomass",
     "uncertainty"
-  ]
+  ],
+  "publication_date": "2026-12-28"
 }

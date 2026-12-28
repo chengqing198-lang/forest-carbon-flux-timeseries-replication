@@ -1,6 +1,6 @@
 ﻿"""Verify archived inputs, predictions, supplied files and derived identities."""
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,json,runpy
 import numpy as np
 import pandas as pd
 from sklearn.neighbors import BallTree
@@ -9,6 +9,9 @@ D=ROOT/'results/v1_4_0'
 def verify():
     assert __debug__
     manifest=json.loads((ROOT/'SHA256SUMS.json').read_text())
+    distributed = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*')
+                   if p.is_file() and p != ROOT/'SHA256SUMS.json'}
+    assert distributed == set(manifest), sorted(distributed.symmetric_difference(manifest))
     for name,h in manifest.items():
         p=ROOT/name
         assert ROOT in p.resolve().parents and p.is_file(),name
@@ -49,5 +52,10 @@ def verify():
                 e=x-y[:,2]
                 z=met[(met.protocol==name)&(met.arm==k[:2])&(met.target=='Net')].iloc[0]
                 np.testing.assert_allclose([z.mae,z.rmse,z.r2],[abs(e).mean(),np.mean(e**2)**.5,1-np.mean(e**2)/y[:,2].var()],atol=1e-9)
+    checks = runpy.run_path(str(ROOT/'tests/test_v1_6_0_stratification_and_carb.py'))
+    checks['test_p4_out_of_fold_metrics']()
+    checks['test_label_flip_and_carb_receipts']()
+    checks['test_release_hygiene']()
+    print('PASS: P4 OOF predictions, matched support, CARB and release hygiene')
     print('PASS',len(manifest),'SHA-256 digests, 6 protocols, 48 net estimates, 5 distance and size controls')
 if __name__=='__main__':verify()
